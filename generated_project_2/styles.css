@@ -1,0 +1,73 @@
+/* CSS Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Calculator container */
+.calculator {
+  max-width: 400px;
+  margin: 20px auto;
+  background: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+}
+
+/* Display */
+.display {
+  height: 60px;
+  background: #222;
+  color: #fff;
+  font-size: 2rem;
+  text-align: right;
+  padding: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+/* Buttons grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* Button styling */
+.buttons button {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.2rem;
+  background: #e0e0e0;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.buttons button:hover,
+.buttons button:focus {
+  background: #d0d0d0;
+  outline: none;
+  transform: translateY(-2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .calculator {
+    margin: 10px;
+    padding: 10px;
+  }
+  .display {
+    font-size: 1.5rem;
+    height: 50px;
+    padding: 8px;
+  }
+  .buttons button {
+    padding: 10px;
+    font-size: 1rem;
+  }
+}

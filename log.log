@@ -1,0 +1,307 @@
+2026-12-21 08:31:02 - __main__ - INFO - CodePilotAI started
+2026-12-21 08:31:22 - __main__ - INFO - Starting project generation
+2026-12-21 08:31:22 - agent.graph - INFO - Planner agent started
+2026-12-21 08:31:24 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:31:24 - agent.graph - INFO - Planner agent completed successfully
+2026-12-21 08:31:24 - agent.graph - INFO - Architect agent started
+2026-12-21 08:31:27 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:31:27 - agent.graph - INFO - Architect completed successfully with 4 implementation steps
+2026-12-21 08:31:27 - agent.graph - INFO - Coder agent started
+2026-12-21 08:31:27 - agent.graph - INFO - Coder processing step 1/4: index.html
+2026-12-21 08:31:27 - agent.tools - INFO - File read successfully: index.html
+2026-12-21 08:31:29 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:31:29 - agent.tools - INFO - File created or updated: index.html
+2026-12-21 08:31:30 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:31:30 - agent.graph - INFO - Coder completed step 1/4
+2026-12-21 08:31:30 - agent.graph - INFO - Coder processing step 2/4: style.css
+2026-12-21 08:31:30 - agent.tools - WARNING - File not found: style.css
+2026-12-21 08:31:30 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:31:30 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:31:31 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:31:31 - agent.tools - INFO - File read successfully: styles.css
+2026-12-21 08:31:31 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:31:31 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 24.000000 seconds
+2026-12-21 08:31:56 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:31:56 - agent.tools - INFO - File read successfully: index.html
+2026-12-21 08:31:56 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:31:56 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 19.000000 seconds
+2026-12-21 08:32:18 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:32:18 - agent.tools - INFO - File created or updated: style.css
+2026-12-21 08:32:18 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:32:18 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 29.000000 seconds
+2026-12-21 08:32:48 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:32:48 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 7.000000 seconds
+2026-12-21 08:32:56 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:32:56 - agent.graph - INFO - Coder completed step 2/4
+2026-12-21 08:32:56 - agent.graph - INFO - Coder processing step 3/4: script.js
+2026-12-21 08:32:56 - agent.tools - INFO - File read successfully: script.js
+2026-12-21 08:32:56 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:32:56 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 8.000000 seconds
+2026-12-21 08:33:04 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:33:04 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 8.000000 seconds
+2026-12-21 08:33:15 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:33:15 - agent.tools - INFO - File created or updated: script.js
+2026-12-21 08:33:15 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:33:15 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 31.000000 seconds
+2026-12-21 08:33:47 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:33:47 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:33:47 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:33:47 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 15.000000 seconds
+2026-12-21 08:34:02 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:34:02 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 7.000000 seconds
+2026-12-21 08:34:10 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:34:10 - agent.tools - INFO - File read successfully: index.html
+2026-12-21 08:34:10 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:34:10 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 19.000000 seconds
+2026-12-21 08:34:30 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:34:30 - agent.graph - INFO - Coder completed step 3/4
+2026-12-21 08:34:30 - agent.graph - INFO - Coder processing step 4/4: README.md
+2026-12-21 08:34:30 - agent.tools - INFO - File read successfully: README.md
+2026-12-21 08:34:31 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:34:31 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:34:31 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:34:31 - agent.tools - INFO - File read successfully: README.md
+2026-12-21 08:34:32 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:34:32 - agent.tools - INFO - File read successfully: README.md
+2026-12-21 08:34:32 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:34:32 - agent.tools - INFO - File read successfully: index.html
+2026-12-21 08:34:32 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:34:32 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2026-12-21 08:34:37 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:34:37 - agent.tools - INFO - File read successfully: script.js
+2026-12-21 08:34:37 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:34:37 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 6.000000 seconds
+2026-12-21 08:34:44 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:34:44 - agent.tools - INFO - File read successfully: style.css
+2026-12-21 08:34:44 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:34:44 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-21 08:35:07 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:35:07 - agent.tools - INFO - File created or updated: README.md
+2026-12-21 08:35:07 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:35:07 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 35.000000 seconds
+2026-12-21 08:35:43 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:35:43 - agent.tools - INFO - File read successfully: README.md
+2026-12-21 08:35:43 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:35:43 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 19.000000 seconds
+2026-12-21 08:36:04 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:36:04 - agent.tools - INFO - File created or updated: README.md
+2026-12-21 08:36:04 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:36:04 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 21.000000 seconds
+2026-12-21 08:36:26 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:36:26 - agent.graph - INFO - Coder completed step 4/4
+2026-12-21 08:36:26 - agent.graph - INFO - All implementation steps completed
+2026-12-21 08:36:26 - __main__ - INFO - Project generation completed successfully
+2026-12-21 08:37:17 - __main__ - INFO - CodePilotAI started
+2026-12-21 08:37:30 - __main__ - INFO - Starting project generation
+2026-12-21 08:37:30 - agent.graph - INFO - Planner agent started
+2026-12-21 08:37:31 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:37:31 - agent.graph - INFO - Planner agent completed successfully
+2026-12-21 08:37:31 - agent.graph - INFO - Architect agent started
+2026-12-21 08:37:33 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:37:33 - agent.graph - INFO - Architect completed successfully with 3 implementation steps
+2026-12-21 08:37:33 - agent.graph - INFO - Coder agent started
+2026-12-21 08:37:33 - agent.graph - INFO - Coder processing step 1/3: calculator.py
+2026-12-21 08:37:33 - agent.tools - WARNING - File not found: calculator.py
+2026-12-21 08:37:34 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:37:34 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:37:35 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:37:35 - agent.tools - INFO - File created or updated: calculator.py
+2026-12-21 08:37:35 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:37:35 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:37:36 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:37:36 - agent.tools - INFO - File read successfully: calculator.py
+2026-12-21 08:37:36 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:37:36 - agent.graph - INFO - Coder completed step 1/3
+2026-12-21 08:37:36 - agent.graph - INFO - Coder processing step 2/3: calculator.py
+2026-12-21 08:37:36 - agent.tools - INFO - File read successfully: calculator.py
+2026-12-21 08:37:37 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:37:37 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:37:37 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:37:37 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 7.000000 seconds
+2026-12-21 08:37:48 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:37:48 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:37:49 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:37:49 - agent.tools - INFO - File read successfully: calculator.py
+2026-12-21 08:37:49 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:37:49 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 8.000000 seconds
+2026-12-21 08:37:58 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:37:58 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:37:59 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:37:59 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 15.000000 seconds
+2026-12-21 08:38:03 - __main__ - WARNING - Operation cancelled by user
+2026-12-21 08:38:29 - __main__ - INFO - CodePilotAI started
+2026-12-21 08:38:50 - __main__ - INFO - Starting project generation
+2026-12-21 08:38:50 - agent.graph - INFO - Planner agent started
+2026-12-21 08:38:51 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:38:51 - agent.graph - INFO - Planner agent completed successfully
+2026-12-21 08:38:51 - agent.graph - INFO - Architect agent started
+2026-12-21 08:38:54 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:38:54 - agent.graph - INFO - Architect completed successfully with 4 implementation steps
+2026-12-21 08:38:54 - agent.graph - INFO - Coder agent started
+2026-12-21 08:38:54 - agent.graph - INFO - Coder processing step 1/4: index.html
+2026-12-21 08:38:54 - agent.tools - WARNING - File not found: index.html
+2026-12-21 08:38:55 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:38:55 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:38:56 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:38:56 - agent.tools - INFO - File created or updated: index.html
+2026-12-21 08:38:56 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:38:56 - agent.graph - INFO - Coder completed step 1/4
+2026-12-21 08:38:56 - agent.graph - INFO - Coder processing step 2/4: styles.css
+2026-12-21 08:38:56 - agent.tools - WARNING - File not found: styles.css
+2026-12-21 08:38:57 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:38:57 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:38:57 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:38:57 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 1.000000 seconds
+2026-12-21 08:38:58 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:38:58 - agent.tools - INFO - File read successfully: index.html
+2026-12-21 08:38:59 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:38:59 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 6.000000 seconds
+2026-12-21 08:39:05 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:39:05 - agent.tools - WARNING - File not found: styles.css
+2026-12-21 08:39:05 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:39:05 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2026-12-21 08:39:11 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:39:11 - agent.tools - INFO - File created or updated: styles.css
+2026-12-21 08:39:11 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:39:11 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 13.000000 seconds
+2026-12-21 08:39:25 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:39:25 - agent.graph - INFO - Coder completed step 2/4
+2026-12-21 08:39:25 - agent.graph - INFO - Coder processing step 3/4: script.js
+2026-12-21 08:39:25 - agent.tools - WARNING - File not found: script.js
+2026-12-21 08:39:25 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:39:25 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 7.000000 seconds
+2026-12-21 08:39:33 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:39:33 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:39:33 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:39:33 - agent.tools - INFO - File read successfully: index.html
+2026-12-21 08:39:33 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:39:33 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 6.000000 seconds
+2026-12-21 08:39:40 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:39:40 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 7.000000 seconds
+2026-12-21 08:39:47 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:39:47 - agent.tools - WARNING - File not found: script.js
+2026-12-21 08:39:50 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:39:50 - agent.tools - INFO - File created or updated: script.js
+2026-12-21 08:39:50 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:39:50 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 33.000000 seconds
+2026-12-21 08:40:24 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:40:24 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:40:24 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:40:24 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 12.000000 seconds
+2026-12-21 08:40:38 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:40:38 - agent.graph - INFO - Coder completed step 3/4
+2026-12-21 08:40:38 - agent.graph - INFO - Coder processing step 4/4: README.md
+2026-12-21 08:40:38 - agent.tools - WARNING - File not found: README.md
+2026-12-21 08:40:38 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:40:38 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:40:40 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:40:40 - agent.tools - INFO - File created or updated: README.md
+2026-12-21 08:40:40 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:40:40 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 8.000000 seconds
+2026-12-21 08:40:49 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:40:49 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:40:49 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:40:49 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 9.000000 seconds
+2026-12-21 08:40:59 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:40:59 - agent.graph - INFO - Coder completed step 4/4
+2026-12-21 08:40:59 - agent.graph - INFO - All implementation steps completed
+2026-12-21 08:40:59 - __main__ - INFO - Project generation completed successfully
+2026-12-21 08:43:28 - __main__ - INFO - CodePilotAI started
+2026-12-21 08:43:31 - __main__ - INFO - Starting project generation
+2026-12-21 08:43:31 - agent.graph - INFO - Planner agent started
+2026-12-21 08:43:32 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:43:32 - agent.graph - INFO - Planner agent completed successfully
+2026-12-21 08:43:32 - agent.graph - INFO - Architect agent started
+2026-12-21 08:43:36 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:43:36 - agent.graph - INFO - Architect completed successfully with 4 implementation steps
+2026-12-21 08:43:36 - agent.graph - INFO - Coder agent started
+2026-12-21 08:43:36 - agent.graph - INFO - Coder processing step 1/4: index.html
+2026-12-21 08:43:36 - agent.tools - WARNING - File not found: index.html
+2026-12-21 08:43:37 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:43:37 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:43:38 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:43:38 - agent.tools - INFO - File created or updated: index.html
+2026-12-21 08:43:39 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:43:39 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:43:40 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:43:40 - agent.graph - INFO - Coder completed step 1/4
+2026-12-21 08:43:40 - agent.graph - INFO - Coder processing step 2/4: styles.css
+2026-12-21 08:43:40 - agent.tools - WARNING - File not found: styles.css
+2026-12-21 08:43:40 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:43:40 - agent.tools - INFO - Listed files in directory: 
+2026-12-21 08:43:41 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 08:43:41 - agent.tools - INFO - File read successfully: index.html
+2026-12-21 08:43:41 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 08:43:41 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 12.000000 seconds
+2026-12-21 08:43:54 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-21 08:43:54 - __main__ - ERROR - An error occurred during project generation
+Traceback (most recent call last):
+  File "C:\Users\fcs1\Desktop\AI-Software-Engineer\main.py", line 40, in main
+    result = agent.invoke(
+             ^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\pregel\main.py", line 4078, in invoke
+    for chunk in self.stream(
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\pregel\main.py", line 3126, in stream
+    for _ in runner.tick(
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\pregel\_runner.py", line 215, in tick
+    run_with_retry(
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\pregel\_retry.py", line 626, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\_internal\_runnable.py", line 788, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\_internal\_runnable.py", line 476, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\Desktop\AI-Software-Engineer\agent\graph.py", line 115, in coder_agent
+    react_agent.invoke({
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\pregel\main.py", line 4078, in invoke
+    for chunk in self.stream(
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\pregel\main.py", line 3126, in stream
+    for _ in runner.tick(
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\pregel\_runner.py", line 215, in tick
+    run_with_retry(
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\pregel\_retry.py", line 626, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\_internal\_runnable.py", line 788, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\_internal\_runnable.py", line 469, in invoke
+    ret = context.run(self.func, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\prebuilt\chat_agent_executor.py", line 679, in call_model
+    response = cast(AIMessage, static_model.invoke(model_input, config))  # type: ignore[union-attr]
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\runnables\base.py", line 3480, in invoke
+    input_ = context.run(step.invoke, input_, config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_groq\chat_models.py", line 627, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\fcs1\AppData\Local\Programs\Python\Python311\Lib\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': "Tool call validation failed: tool call validation failed: attempted to call tool 'commentary' which was not in request.tools", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{"name": "commentary", "arguments": {"directory": ""}}'}}
+During task with name 'agent' and id 'bd16b745-09cb-79be-cf91-a3c89fedb907'
+During task with name 'coder' and id '402940f8-ee02-6951-59d3-919cd1d20241'
+2026-12-21 08:58:01 - api - INFO - API health check requested

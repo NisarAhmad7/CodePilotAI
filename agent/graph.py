@@ -1,3 +1,6 @@
+
+import logging
+
 from dotenv import load_dotenv
 #from langchain.globals import set_verbose, set_debug
 from langchain_groq.chat_models import ChatGroq
@@ -9,6 +12,9 @@ from agent.prompts import *
 from agent.states import *
 from agent.tools import write_file, read_file, get_current_directory, list_file
 
+
+logger = logging.getLogger(__name__)
+
 _ = load_dotenv()
 
 #set_debug(True)
@@ -19,43 +25,82 @@ llm = ChatGroq(model="openai/gpt-oss-120b")
 
 def planner_agent(state: dict) -> dict:
     """Converts user prompt into a structured Plan."""
+
+    logger.info("Planner agent started")
+
     user_prompt = state["user_prompt"]
+
     resp = llm.with_structured_output(Plan).invoke(
         planner_prompt(user_prompt)
     )
+
     if resp is None:
+        logger.error("Planner did not return a valid response")
         raise ValueError("Planner did not return a valid response.")
+
+    logger.info("Planner agent completed successfully")
+
     return {"plan": resp}
 
 
 def architect_agent(state: dict) -> dict:
     """Creates TaskPlan from Plan."""
+
+    logger.info("Architect agent started")
+
     plan: Plan = state["plan"]
+
     resp = llm.with_structured_output(TaskPlan).invoke(
         architect_prompt(plan=plan.model_dump_json())
     )
+
     if resp is None:
+        logger.error("Architect did not return a valid response")
         raise ValueError("Planner did not return a valid response.")
 
     resp.plan = plan
+
+    logger.info(
+        "Architect completed successfully with %d implementation steps",
+        len(resp.implementation_steps)
+    )
+
     print(resp.model_dump_json())
+
     return {"task_plan": resp}
 
 
 def coder_agent(state: dict) -> dict:
     """LangGraph tool-using coder agent."""
+
     coder_state: CoderState = state.get("coder_state")
+
     if coder_state is None:
-        coder_state = CoderState(task_plan=state["task_plan"], current_step_idx=0)
+        coder_state = CoderState(
+            task_plan=state["task_plan"],
+            current_step_idx=0
+        )
+        logger.info("Coder agent started")
 
     steps = coder_state.task_plan.implementation_steps
+
     if coder_state.current_step_idx >= len(steps):
+        logger.info("All implementation steps completed")
         return {"coder_state": coder_state, "status": "DONE"}
 
     current_task = steps[coder_state.current_step_idx]
+
+    logger.info(
+        "Coder processing step %d/%d: %s",
+        coder_state.current_step_idx + 1,
+        len(steps),
+        current_task.filepath
+    )
+
     existing_content = read_file.run(current_task.filepath)
 
     system_prompt = coder_system_prompt()
+
     user_prompt = (
         f"Task: {current_task.task_description}\n"
         f"File: {current_task.filepath}\n"
@@ -64,23 +109,36 @@ def coder_agent(state: dict) -> dict:
     )
 
     coder_tools = [read_file, write_file, list_file, get_current_directory]
+
     react_agent = create_react_agent(llm, coder_tools)
 
-    react_agent.invoke({"messages": [{"role": "system", "content": system_prompt},
-                                     {"role": "user", "content": user_prompt}]})
+    react_agent.invoke({
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt}
+        ]
+    })
 
     coder_state.current_step_idx += 1
+
+    logger.info(
+        "Coder completed step %d/%d",
+        coder_state.current_step_idx,
+        len(steps)
+    )
+
     return {"coder_state": coder_state}
 
 
 graph = StateGraph(dict)
 
-graph.add_node("planner", planner_agent) 
+graph.add_node("planner", planner_agent)
 graph.add_node("architect", architect_agent)
 graph.add_node("coder", coder_agent)
 
 graph.add_edge("planner", "architect")
 graph.add_edge("architect", "coder")
+
 graph.add_conditional_edges(
     "coder",
     lambda s: "END" if s.get("status") == "DONE" else "coder",
@@ -88,8 +146,29 @@ graph.add_conditional_edges(
 )
 
 graph.set_entry_point("planner")
+
 agent = graph.compile()
+
+
 if __name__ == "__main__":
-    result = agent.invoke({"user_prompt": "Build a colourful modern todo app in html css and js"},
-                          {"recursion_limit": 100})
-    print("Final State:", result)
+    logging.basicConfig(
+        filename="log.log",
+        level=logging.INFO,
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+        encoding="utf-8"
+    )
+
+    logger.info("CodePilotAI started")
+
+    try:
+        result = agent.invoke(
+            {"user_prompt": "Build a colourful modern todo app in html css and js"},
+            {"recursion_limit": 100}
+        )
+
+        logger.info("Project generation completed successfully")
+        print("Final State:", result)
+
+    except Exception:
+        logger.exception("Project generation failed")
+        raise
