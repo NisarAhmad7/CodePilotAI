@@ -1,0 +1,13 @@
+
+langgraph
+langchain-core
+langchain-groq
+python-dotenv
+pydantic
+
+# API
+fastapi
+uvicorn
+
+# Testing
+pytest
