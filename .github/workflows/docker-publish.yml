@@ -17,87 +17,72 @@ permissions:
 
 env:
   DOCKERHUB_REPOSITORY: nisar77/codepilotai
-  PYTHONPATH: ${{ github.workspace }}
 
 jobs:
-
   # -------------------------
-  # Job 1: Run Python Tests
+  # Job 1: Python Tests
   # -------------------------
   test:
     name: Python Tests
-
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+      PYTHONDONTWRITEBYTECODE: 1
+
     steps:
-      # Checkout Repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # Setup Python
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
 
-      # Verify Working Directory
-      - name: Verify Working Directory
+      - name: Verify Project Structure
         run: |
           echo "Project root:"
           pwd
 
-          echo "Git tracked files:"
-          git ls-files
-
-          echo "Project structure:"
+          echo "Project files:"
           ls -la
 
-      # Verify Required Files
-      - name: Verify Required Files
-        run: |
-          test -f main.py || {
-            echo "ERROR: main.py not found in project root"
-            exit 1
-          }
+          echo "Agent files:"
+          ls -la agent/
 
-          test -d agent || {
-            echo "ERROR: agent directory not found"
-            exit 1
-          }
+          test -f main.py
+          test -d agent
+          test -f agent/graph.py
 
-          test -f agent/graph.py || {
-            echo "ERROR: agent/graph.py not found"
-            exit 1
-          }
-
-          echo "Required project files found."
-
-      # Install Dependencies
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
           python -m pip install pytest
 
-      # Verify Python Imports
       - name: Verify Python Imports
         run: |
-          python -c "import sys; print('Python path:', sys.path)"
-          python -c "import agent; print('Agent package:', agent)"
-          python -c "import agent.graph; print('Agent graph imported successfully')"
-          python -c "import main; print('Main module imported successfully')"
+          python -c "import sys; print(sys.path)"
+          python -c "import agent"
+          python -c "import agent.graph"
+          python -c "import main"
 
-      # Run Python Tests
-      - name: Run Tests
+          echo "All project imports successful."
+
+      - name: Run Python Tests
         run: |
           python -m pytest tests/ -v
 
   # -------------------------
-  # Job 2: Build and Push Docker
+  # Job 2: Docker Build & Push
   # -------------------------
   docker:
     name: Build and Push Docker Image
-
     needs: test
 
     if: github.event_name == 'push'
@@ -105,22 +90,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Checkout Repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # Login to Docker Hub
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # Setup Docker Buildx
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      # Extract Docker Metadata
       - name: Extract Docker Metadata
         id: meta
         uses: docker/metadata-action@v5
@@ -130,8 +111,7 @@ jobs:
             type=raw,value=latest
             type=sha
 
-      # Build and Push Docker Image
-      - name: Build and Push Image
+      - name: Build and Push Docker Image
         uses: docker/build-push-action@v6
         with:
           context: .
