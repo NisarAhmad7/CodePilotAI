@@ -17,12 +17,13 @@ permissions:
 
 env:
   DOCKERHUB_REPOSITORY: nisar77/codepilotai
+  PYTHONPATH: ${{ github.workspace }}
 
 jobs:
 
-  
+  # -------------------------
   # Job 1: Run Python Tests
-  
+  # -------------------------
   test:
     name: Python Tests
 
@@ -39,45 +40,61 @@ jobs:
         with:
           python-version: "3.11"
 
-      # Configure Python Import Path
-      - name: Configure Python Path
+      # Verify Working Directory
+      - name: Verify Working Directory
         run: |
-          echo "PYTHONPATH=${GITHUB_WORKSPACE}" >> $GITHUB_ENV
-          echo "Project root: ${GITHUB_WORKSPACE}"
-          echo "Python path configured"
+          echo "Project root:"
+          pwd
+
+          echo "Git tracked files:"
+          git ls-files
+
+          echo "Project structure:"
+          ls -la
+
+      # Verify Required Files
+      - name: Verify Required Files
+        run: |
+          test -f main.py || {
+            echo "ERROR: main.py not found in project root"
+            exit 1
+          }
+
+          test -d agent || {
+            echo "ERROR: agent directory not found"
+            exit 1
+          }
+
+          test -f agent/graph.py || {
+            echo "ERROR: agent/graph.py not found"
+            exit 1
+          }
+
+          echo "Required project files found."
 
       # Install Dependencies
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
+          python -m pip install pytest
 
-      # Verify Project Structure
-      - name: Verify Project Structure
+      # Verify Python Imports
+      - name: Verify Python Imports
         run: |
-          echo "Current directory:"
-          pwd
-
-          echo "Project files:"
-          ls -la
-
-          echo "Agent directory:"
-          ls -la agent/
-
-          echo "Python import test:"
-          python -c "import agent; print('Agent package found:', agent.__path__)"
-
-          echo "Main module test:"
+          python -c "import sys; print('Python path:', sys.path)"
+          python -c "import agent; print('Agent package:', agent)"
+          python -c "import agent.graph; print('Agent graph imported successfully')"
           python -c "import main; print('Main module imported successfully')"
 
       # Run Python Tests
       - name: Run Tests
         run: |
-          python -m pytest -v
+          python -m pytest tests/ -v
 
-  
+  # -------------------------
   # Job 2: Build and Push Docker
-  
+  # -------------------------
   docker:
     name: Build and Push Docker Image
 
