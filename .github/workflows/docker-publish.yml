@@ -32,7 +32,8 @@ jobs:
 
     env:
       PYTHONPATH: ${{ github.workspace }}
-      PYTHONDONTWRITEBYTECODE: 1
+      PYTHONDONTWRITEBYTECODE: "1"
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 
     steps:
       - name: Checkout Repository
@@ -49,15 +50,14 @@ jobs:
           echo "Project root:"
           pwd
 
-          echo "Project files:"
           ls -la
-
-          echo "Agent files:"
           ls -la agent/
 
           test -f main.py
           test -d agent
           test -f agent/graph.py
+
+          echo "Project structure verified."
 
       - name: Install Dependencies
         run: |
@@ -65,14 +65,15 @@ jobs:
           python -m pip install -r requirements.txt
           python -m pip install pytest
 
+      - name: Verify Environment
+        run: |
+          python -c "import os; assert os.getenv('GROQ_API_KEY'), 'GROQ_API_KEY is missing'; print('Groq API key configured.')"
+
       - name: Verify Python Imports
         run: |
-          python -c "import sys; print(sys.path)"
-          python -c "import agent"
-          python -c "import agent.graph"
-          python -c "import main"
-
-          echo "All project imports successful."
+          python -c "import agent; print('Agent package imported.')"
+          python -c "import agent.graph; print('Agent graph imported.')"
+          python -c "import main; print('Main module imported.')"
 
       - name: Run Python Tests
         run: |
