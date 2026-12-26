@@ -1,16 +1,21 @@
-# Environment variables
-.env
 
-# API keys files
-api_key.txt
-keys.json
-
-# Python cache
-__pycache__/
-*.pyc
-
-# Virtual environment
+# environments
+.venv/
 venv/
 
-# OS files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+
+.git/
+
+.env
+.env.*
+!.env.example
+
+*.log
+
+
 .DS_Store
+Thumbs.db

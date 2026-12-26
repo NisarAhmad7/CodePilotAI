@@ -3,11 +3,8 @@ langgraph
 langchain-core
 langchain-groq
 python-dotenv
-pydantic
 
-# API
+pydantic
 fastapi
 uvicorn
-
-# Testing
 pytest
