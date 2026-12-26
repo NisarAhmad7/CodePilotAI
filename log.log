@@ -305,3 +305,16 @@ groq.BadRequestError: Error code: 400 - {'error': {'message': "Tool call validat
 During task with name 'agent' and id 'bd16b745-09cb-79be-cf91-a3c89fedb907'
 During task with name 'coder' and id '402940f8-ee02-6951-59d3-919cd1d20241'
 2026-12-21 08:58:01 - api - INFO - API health check requested
+2026-12-26 09:39:59 - main - INFO - CodePilotAI started
+2026-12-26 09:39:59 - main - INFO - Starting project generation
+2026-12-26 09:39:59 - main - INFO - Project generation completed successfully
+2026-12-26 09:39:59 - main - INFO - CodePilotAI started
+2026-12-26 09:39:59 - main - WARNING - Operation cancelled by user
+2026-12-26 09:39:59 - agent.tools - INFO - Project root initialized
+2026-12-26 09:40:00 - agent.tools - INFO - File created or updated: app.py
+2026-12-26 09:40:00 - agent.tools - INFO - File read successfully: app.py
+2026-12-26 09:40:00 - agent.tools - WARNING - File not found: missing.py
+2026-12-26 09:40:00 - agent.tools - INFO - Listed files in directory: .
+2026-12-26 09:40:00 - agent.tools - INFO - Listed files in directory: .
+2026-12-26 09:40:00 - agent.tools - INFO - Current project directory requested
+2026-12-26 09:40:01 - agent.tools - WARNING - Blocked access outside project root: ../outside.txt
