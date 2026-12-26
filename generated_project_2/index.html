@@ -3,34 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Colorful Todo</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="calculator">
-        <div id="display" class="display">0</div>
-        <div class="buttons">
-            <!-- Row 1: 7 8 9 / -->
-            <button data-type="digit" data-value="7">7</button>
-            <button data-type="digit" data-value="8">8</button>
-            <button data-type="digit" data-value="9">9</button>
-            <button data-type="operator" data-value="/">/</button>
-            <!-- Row 2: 4 5 6 * -->
-            <button data-type="digit" data-value="4">4</button>
-            <button data-type="digit" data-value="5">5</button>
-            <button data-type="digit" data-value="6">6</button>
-            <button data-type="operator" data-value="*">*</button>
-            <!-- Row 3: 1 2 3 - -->
-            <button data-type="digit" data-value="1">1</button>
-            <button data-type="digit" data-value="2">2</button>
-            <button data-type="digit" data-value="3">3</button>
-            <button data-type="operator" data-value="-">-</button>
-            <!-- Row 4: 0 C = -->
-            <button data-type="digit" data-value="0">0</button>
-            <button data-type="clear" data-value="C">C</button>
-            <button data-type="equals" data-value="=">=</button>
+    <header>
+        <h1>Colorful Todo</h1>
+    </header>
+    <main>
+        <!-- Task input form -->
+        <form id="task-input-form" aria-label="Add new task">
+            <input id="new-task" type="text" aria-label="New task" placeholder="What needs to be done?" required />
+            <button type="submit">Add</button>
+        </form>
+
+        <!-- Task list section -->
+        <section id="task-list" aria-label="Task list">
+            <ul id="tasks"></ul>
+        </section>
+
+        <!-- Filter controls -->
+        <div id="filters" role="group" aria-label="Task filters">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
         </div>
-    </div>
-    <script src="script.js"></script>
+
+        <!-- Template for a single task item -->
+        <template id="task-template">
+            <li role="listitem" data-task-id="" class="task-item">
+                <input type="checkbox" class="task-toggle" aria-label="Mark task as completed" />
+                <label class="task-label"></label>
+                <button type="button" class="edit-btn" aria-label="Edit task">Edit</button>
+                <button type="button" class="delete-btn" aria-label="Delete task">Delete</button>
+            </li>
+        </template>
+    </main>
+    <footer>
+        <small>Made with ❤️ by ColorfulTodoApp</small>
+    </footer>
+    <script defer src="app.js"></script>
 </body>
 </html>

@@ -1,141 +1,145 @@
-// Calculator logic and UI interaction
-// Implements a simple arithmetic calculator with basic operations.
+// script.js - Todo application logic
+// Declare DOM element references
+const todoForm = document.getElementById('todo-form');
+const todoInput = document.getElementById('todo-input');
+const todoList = document.getElementById('todo-list');
+const filterButtons = document.querySelectorAll('.filter-btn');
 
-// Define the Calculator class
-class Calculator {
-  /**
-   * @param {HTMLElement} displayElement - The element where the calculator display is shown.
-   */
-  constructor(displayElement) {
-    this.displayElement = displayElement;
-    this.currentInput = ""; // string representation of the number being entered
-    this.previousValue = null; // numeric value stored before an operator is chosen
-    this.operator = null; // '+', '-', '*', '/' or null
-    this.updateDisplay();
-  }
+// In‑memory todo list
+let todos = [];
+let currentFilter = 'all'; // tracks the active filter
 
-  // Append a digit (or decimal point) to the current input.
-  appendDigit(digit) {
-    // Prevent multiple leading zeros (e.g., "00")
-    if (this.currentInput === "0" && digit !== ".") {
-      // Replace the leading zero with the new digit unless it's a decimal point.
-      this.currentInput = digit;
-    } else {
-      this.currentInput += digit;
-    }
+/**
+ * Load todos from localStorage and render them.
+ */
+function loadTodos() {
+  const stored = localStorage.getItem('todos');
+  try {
+    todos = stored ? JSON.parse(stored) : [];
+  } catch (e) {
+    console.error('Failed to parse stored todos:', e);
+    todos = [];
   }
-
-  // Choose an operator (+, -, *, /).
-  chooseOperator(op) {
-    // If there is a current input, move it to previousValue or compute pending operation.
-    if (this.currentInput !== "") {
-      const inputVal = parseFloat(this.currentInput);
-      if (this.previousValue === null) {
-        this.previousValue = inputVal;
-      } else if (this.operator) {
-        // Compute the previous pending operation before storing the new operator.
-        this.previousValue = this.performOperation(this.previousValue, inputVal, this.operator);
-      }
-    }
-    // Set the new operator and clear the current input for the next number.
-    this.operator = op;
-    this.currentInput = "";
-  }
-
-  // Perform the calculation based on the stored operator.
-  calculate() {
-    if (this.operator && this.currentInput !== "") {
-      const currentVal = parseFloat(this.currentInput);
-      // Division by zero handling
-      if (this.operator === "/" && currentVal === 0) {
-        this.displayElement.textContent = "Error";
-        // Reset after a short delay so the user can see the message.
-        setTimeout(() => this.clear(), 1500);
-        return;
-      }
-      const result = this.performOperation(this.previousValue, currentVal, this.operator);
-      this.previousValue = result;
-      this.currentInput = "";
-      this.operator = null;
-    } else if (this.currentInput !== "") {
-      // No operator selected; just store the current input as the result.
-      this.previousValue = parseFloat(this.currentInput);
-      this.currentInput = "";
-    }
-    // After calculation, update the display to show the result.
-    this.updateDisplay();
-  }
-
-  // Clear all state and reset the display.
-  clear() {
-    this.currentInput = "";
-    this.previousValue = null;
-    this.operator = null;
-    this.updateDisplay();
-  }
-
-  // Helper to perform a binary operation.
-  performOperation(a, b, op) {
-    switch (op) {
-      case "+":
-        return a + b;
-      case "-":
-        return a - b;
-      case "*":
-        return a * b;
-      case "/":
-        return a / b;
-      default:
-        return b;
-    }
-  }
-
-  // Refresh the calculator's visual display.
-  updateDisplay() {
-    const displayValue = this.currentInput || (this.previousValue !== null ? String(this.previousValue) : "0");
-    this.displayElement.textContent = displayValue;
-  }
+  renderTodos(currentFilter);
 }
 
-// Expose Calculator globally for potential external use.
-window.Calculator = Calculator;
+/**
+ * Persist the current todos array to localStorage.
+ */
+function saveTodos() {
+  localStorage.setItem('todos', JSON.stringify(todos));
+}
 
-// Bind UI events after the DOM has loaded.
-document.addEventListener("DOMContentLoaded", () => {
-  const display = document.getElementById("display");
-  if (!display) {
-    console.error("Display element not found");
-    return;
-  }
-  const calc = new Calculator(display);
+/**
+ * Render the todo list based on the supplied filter.
+ * @param {string} [filter='all'] - "all", "active" or "completed"
+ */
+function renderTodos(filter = 'all') {
+  // Clear existing items
+  todoList.innerHTML = '';
 
-  // Attach listeners to all buttons.
-  const buttons = document.querySelectorAll("button");
-  buttons.forEach((btn) => {
-    const type = btn.getAttribute("data-type");
-    const value = btn.getAttribute("data-value");
-    if (!type) return; // skip if no data-type
-
-    btn.addEventListener("click", () => {
-      switch (type) {
-        case "digit":
-          calc.appendDigit(value);
-          break;
-        case "operator":
-          calc.chooseOperator(value);
-          break;
-        case "equals":
-          calc.calculate();
-          break;
-        case "clear":
-          calc.clear();
-          break;
-        default:
-          // No action for unknown types
-          break;
-      }
-      // Update the visual display after handling the action.
-      calc.updateDisplay();
-    });
+  // Determine which todos to display
+  const filtered = todos.filter(todo => {
+    if (filter === 'active') return !todo.completed;
+    if (filter === 'completed') return todo.completed;
+    return true; // 'all'
   });
-});
+
+  // Build DOM nodes for each todo
+  filtered.forEach(todo => {
+    const li = document.createElement('li');
+    li.className = 'todo-item';
+    li.dataset.id = todo.id;
+    li.innerHTML = `
+      <input type="checkbox" class="toggle-checkbox" ${todo.completed ? 'checked' : ''} />
+      <span class="${todo.completed ? 'completed' : ''}">${todo.text}</span>
+      <button class="delete-btn">Delete</button>
+    `;
+
+    // Event: toggle completion
+    const checkbox = li.querySelector('.toggle-checkbox');
+    checkbox.addEventListener('change', () => toggleComplete(todo.id));
+
+    // Event: delete todo
+    const delBtn = li.querySelector('.delete-btn');
+    delBtn.addEventListener('click', () => deleteTodo(todo.id));
+
+    todoList.appendChild(li);
+  });
+}
+
+/**
+ * Handle the form submission to add a new todo.
+ * @param {Event} event
+ */
+function addTodo(event) {
+  event.preventDefault();
+  const text = todoInput.value.trim();
+  if (!text) return;
+
+  const newTodo = {
+    id: Date.now(),
+    text,
+    completed: false,
+  };
+  todos.push(newTodo);
+  saveTodos();
+  renderTodos(currentFilter);
+  todoInput.value = '';
+}
+
+/**
+ * Toggle the completed state of a todo by its id.
+ * @param {number} id
+ */
+function toggleComplete(id) {
+  const todo = todos.find(t => t.id === id);
+  if (!todo) return;
+  todo.completed = !todo.completed;
+  saveTodos();
+  renderTodos(currentFilter);
+}
+
+/**
+ * Delete a todo from the list.
+ * @param {number} id
+ */
+function deleteTodo(id) {
+  todos = todos.filter(t => t.id !== id);
+  saveTodos();
+  renderTodos(currentFilter);
+}
+
+/**
+ * Change the active filter based on button click.
+ * @param {Event} event
+ */
+function setFilter(event) {
+  const filter = event.target.dataset.filter;
+  if (!filter) return;
+  currentFilter = filter;
+
+  // Update button UI
+  filterButtons.forEach(btn => {
+    btn.classList.toggle('active-filter', btn.dataset.filter === filter);
+  });
+
+  renderTodos(filter);
+}
+
+// Attach event listeners
+if (todoForm) todoForm.addEventListener('submit', addTodo);
+filterButtons.forEach(btn => btn.addEventListener('click', setFilter));
+
+// Load persisted todos when the DOM is ready
+window.addEventListener('DOMContentLoaded', loadTodos);
+
+// Expose for debugging / external use
+window.todoApp = {
+  loadTodos,
+  addTodo,
+  toggleComplete,
+  deleteTodo,
+  setFilter,
+  renderTodos,
+};
