@@ -6,7 +6,12 @@ CodePilotAI turns a natural-language application request into a project plan, an
 
 Run the workflow from the command line or send a request to the FastAPI endpoint.
 
-[GitHub Repository](https://github.com/NisarAhmad7/CodePilotAI) · [Docker Hub](https://hub.docker.com/r/nisar77/codepilotai) · [GitHub Actions](https://github.com/NisarAhmad7/CodePilotAI/actions)
+## Live Demo
+
+- [Demo Video](https://drive.google.com/file/d/1ytx1EvQRUVnaPmMq3VL-B9kj_pqqjUKn/view?usp=drive_link)
+- [GitHub Repository](https://github.com/NisarAhmad7/CodePilotAI)
+- [Docker Hub](https://hub.docker.com/r/nisar77/codepilotai) 
+- [GitHub Actions](https://github.com/NisarAhmad7/CodePilotAI/actions)
 
 ## Agent Architecture
 
